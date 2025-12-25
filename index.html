@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8eaf6; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1a237e, #3f51b5); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c5cae9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #9fa8da; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1a237e; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e8eaf6; border-color: #1a237e; }
+        #submit-btn { width: 100%; padding: 15px; background: #1a237e; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1a237e; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #1a237e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 9</h1>
+        <p>Micro-organisms & Diseases - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1a237e; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #1a237e;">Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Who discovered the first antibiotic, Penicillin? | మొదటి యాంటీబయాటిక్ అయిన పెన్సిలిన్‌ను కనుగొన్నది ఎవరు?", options: ["Louis Pasteur", "Alexander Fleming | అలెగ్జాండర్ ప్లెమింగ్", "Robert Koch", "Edward Jenner"], correct: 1 },
+        { q: "2. Which micro-organism is used in the production of bread and alcohol? | బ్రెడ్ మరియు ఆల్కహాల్ తయారీలో ఉపయోగించే సూక్ష్మజీవి ఏది?", options: ["Bacteria", "Yeast (Fungi) | ఈస్ట్ (శిలీంధ్రం)", "Virus", "Amoeba"], correct: 1 },
+        { q: "3. Malaria is caused by which pathogen? | మలేరియా ఏ వ్యాధి కారకం ద్వారా వస్తుంది?", options: ["Virus", "Bacteria", "Plasmodium (Protozoa) | ప్లాస్మోడియం", "Fungi"], correct: 2 },
+        { q: "4. Which bacteria helps in the conversion of milk into curd? | పాలను పెరుగుగా మార్చడంలో సహాయపడే బాక్టీరియా ఏది?", options: ["Rhizobium", "Lactobacillus | లాక్టోబాసిల్లస్", "E. coli", "Streptococcus"], correct: 1 },
+        { q: "5. Tuberculosis (TB) is a disease caused by: | క్షయ (TB) వ్యాధి దేనివల్ల కలుగుతుంది?", options: ["Virus", "Bacteria | బాక్టీరియా", "Fungi", "Protozoa"], correct: 1 },
+        { q: "6. Which micro-organism acts as a link between living and non-living? | సజీవులకు మరియు నిర్జీవులకు మధ్య వారధిగా పిలువబడే సూక్ష్మజీవి?", options: ["Bacteria", "Virus | వైరస్", "Algae", "Fungi"], correct: 1 },
+        { q: "7. Female Anopheles mosquito is the vector for: | ఆడ ఎనాఫిలిస్ దోమ ఏ వ్యాధికి వాహకంగా పనిచేస్తుంది?", options: ["Dengue", "Malaria | మలేరియా", "Filariasis", "Chikungunya"], correct: 1 },
+        { q: "8. The process of heating milk to kill harmful bacteria is called: | బాక్టీరియాను చంపడానికి పాలను వేడి చేసే ప్రక్రియను ఏమంటారు?", options: ["Fermentation", "Pasteurization | పాశ్చరైజేషన్", "Sterilization", "Nitrogen fixation"], correct: 1 },
+        { q: "9. Who developed the vaccine for Smallpox? | మశూచి (Smallpox) కి టీకాను కనుగొన్నది ఎవరు?", options: ["Edward Jenner | ఎడ్వర్డ్ జెన్నర్", "Louis Pasteur", "Jonas Salk", "Albert Sabin"], correct: 0 },
+        { q: "10. Antibiotics are effective against which of the following? | యాంటీబయాటిక్స్ వేటికి వ్యతిరేకంగా పనిచేస్తాయి?", options: ["Viruses", "Bacteria | బాక్టీరియా", "Both", "None"], correct: 1 },
+        { q: "11. 'Citrus canker' is a plant disease caused by: | 'సిట్రస్ కాంకర్' అనే మొక్కల వ్యాధి దేనివల్ల వస్తుంది?", options: ["Fungi", "Bacteria | బాక్టీరియా", "Virus", "Insects"], correct: 1 },
+        { q: "12. AIDS is caused by which virus? | AIDS ఏ వైరస్ వల్ల వస్తుంది?", options: ["TMV", "HIV | HIV", "H1N1", "Rhinovirus"], correct: 1 },
+        { q: "13. Which micro-organism helps in fixing atmospheric nitrogen in soil? | వాతావరణంలోని నైట్రోజన్‌ను నేలలో స్థాపించడానికి సహాయపడే సూక్ష్మజీవి?", options: ["Lactobacillus", "Rhizobium | రైజోబియం", "Yeast", "Amoeba"], correct: 1 },
+        { q: "14. Dengue fever is spread by: | డెంగ్యూ జ్వరం ఏ దోమ ద్వారా వ్యాపిస్తుంది?", options: ["Anopheles", "Aedes aegypti | ఎడీస్ ఈజిప్టి", "Culex", "None"], correct: 1 },
+        { q: "15. 'Athlete's foot' is a disease caused by: | 'అథ్లెట్స్ ఫుట్' అనే వ్యాధి దేనివల్ల వస్తుంది?", options: ["Bacteria", "Fungi | శిలీంధ్రం", "Virus", "Protozoa"], correct: 1 },
+        { q: "16. Oral Polio Vaccine (OPV) was discovered by: | నోటి ద్వారా ఇచ్చే పోలియో చుక్కల మందును కనుగొన్నది ఎవరు?", options: ["Jonas Salk", "Albert Sabin | ఆల్బర్ట్ సాబిన్", "Robert Koch", "Fleming"], correct: 1 },
+        { q: "17. Which test is used to diagnose Typhoid fever? | టైఫాయిడ్ జ్వరాన్ని నిర్ధారించడానికి ఏ పరీక్ష చేస్తారు?", options: ["ELISA", "Widal Test | వైడల్ టెస్ట్", "Biopsy", "X-ray"], correct: 1 },
+        { q: "18. 'Red rot of sugarcane' is caused by: | చెరకులో వచ్చే 'ఎర్ర కుళ్ళు వ్యాధి' దేనివల్ల వస్తుంది?", options: ["Bacteria", "Fungi | శిలీంధ్రం", "Virus", "Algae"], correct: 1 },
+        { q: "19. Anthrax is a dangerous disease of humans and cattle caused by: | ఆంత్రాక్స్ వ్యాధి దేనివల్ల కలుగుతుంది?", options: ["Virus", "Bacteria | బాక్టీరియా", "Fungi", "Protozoa"], correct: 1 },
+        { q: "20. Which micro-organism causes 'Sleeping Sickness'? | 'నిద్ర వ్యాధి' (Sleeping Sickness) కి కారణమైన సూక్ష్మజీవి?", options: ["Plasmodium", "Trypanosoma | ట్రిపనోసోమా", "Amoeba", "Paramecium"], correct: 1 },
+        { q: "21. BCG vaccine is given to prevent: | BCG టీకా ఏ వ్యాధి నివారణకు ఇస్తారు?", options: ["Polio", "Tuberculosis (TB) | క్షయ", "Cholera", "Smallpox"], correct: 1 },
+        { q: "22. The cell wall of Fungi is made of: | శిలీంధ్రాల కణ కవచం దేనితో నిర్మితమవుతుంది?", options: ["Cellulose", "Chitin | కైటిన్", "Peptidoglycan", "Lipids"], correct: 1 },
+        { q: "23. Foot and Mouth disease in cattle is caused by: | పశువులలో వచ్చే 'గాలి కుంటు వ్యాధి' దేనివల్ల వస్తుంది?", options: ["Bacteria", "Virus | వైరస్", "Fungi", "Protozoa"], correct: 1 },
+        { q: "24. Which gas is released during fermentation by yeast? | ఈస్ట్ కిణ్వ ప్రక్రియ జరిపినప్పుడు ఏ వాయువు విడుదలవుతుంది?", options: ["Oxygen", "Carbon dioxide | కార్బన్ డై ఆక్సైడ్", "Hydrogen", "Nitrogen"], correct: 1 },
+        { q: "25. Who is known as the 'Father of Bacteriology'? | 'బాక్టీరియాలజీ పితామహుడు' అని ఎవరిని అంటారు?", options: ["Louis Pasteur", "Robert Koch | రాబర్ట్ కోచ్", "Leeuwenhoek", "Jenner"], correct: 1 },
+        { q: "26. Entamoeba histolytica causes: | ఎంటమీబా హిస్టోలిటికా ఏ వ్యాధిని కలిగిస్తుంది?", options: ["Malaria", "Amoebic Dysentery | అమీబియాసిస్", "Typhoid", "Cholera"], correct: 1 },
+        { q: "27. Which virus causes the common cold? | జలుబు కలిగించే వైరస్ ఏది?", options: ["HIV", "Rhinovirus | రైనో వైరస్", "H5N1", "Bacteriophage"], correct: 1 },
+        { q: "28. Tobacco Mosaic Disease is caused by: | పొగాకులో మొజాయిక్ వ్యాధిని కలిగించేది?", options: ["Bacteria", "Virus | వైరస్", "Fungi", "Algae"], correct: 1 },
+        { q: "29. The first person to see bacteria under a microscope was: | సూక్ష్మదర్శిని కింద మొదటిసారి బాక్టీరియాను చూసింది ఎవరు?", options: ["Robert Hooke", "Antonie van Leeuwenhoek | వాన్ లీవెన్‌హుక్", "Robert Brown", "Pasteur"], correct: 1 },
+        { q: "30. ORS (Oral Rehydration Solution) is recommended for: | ORS ద్రావణాన్ని ఏ స్థితిలో ఇస్తారు?", options: ["Fever", "Diarrhoea/Dehydration | విరేచనాలు/డీహైడ్రేషన్", "Headache", "Cough"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
